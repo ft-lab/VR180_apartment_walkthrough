@@ -1,0 +1,17 @@
+node_modules/
+# three.js copied locally by `npm run setup` (the published version loads it from a CDN)
+vendor/
+# the local self-signed certificate (`npm run cert`)
+certs/
+# the VR180 images: served from Cloudflare Pages (`npm run images`)
+resources/vr180/
+# Cloudflare (Wrangler): local state and anything that could hold credentials
+.wrangler/
+.env*
+.dev.vars*
+.DS_Store
+Thumbs.db
+# working notes
+AGENTS.md
+CLAUDE.md
+drafts/

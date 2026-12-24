@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR180 Apartment Walkthrough（同潤会代官山アパートメント）</title>
+  <style>
+    /* the bundled Japanese font (fonts/, Noto Sans JP subset, SIL OFL: scripts/make_font.py) */
+    @font-face { font-family: "WalkJP"; src: url(fonts/walkjp-400.woff) format("woff"); font-weight: 400; }
+    @font-face { font-family: "WalkJP"; src: url(fonts/walkjp-700.woff) format("woff"); font-weight: 700; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
+      font-family: "WalkJP", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; }
+    #info { position: absolute; left: 12px; top: 10px; z-index: 2; font-size: 14px; line-height: 1.6;
+      background: rgba(0, 0, 0, 0.55); padding: 8px 12px; border-radius: 6px; pointer-events: none; }
+    #info b { color: #fff; }
+    #loading { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 13px;
+      background: rgba(0, 0, 0, 0.55); padding: 6px 10px; border-radius: 6px; display: none; }
+  </style>
+  <!-- three.js: the local copy (npm run setup). For the published version, point these at a CDN, e.g.
+       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"  (README.md) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="info">
+    <b id="title">…</b><br>
+    ドラッグ：見回す / クリック：移動 / Backspace：戻る / M：図の切り替え / H：図
+  </div>
+  <div id="loading">読み込み中…</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
