@@ -4,6 +4,10 @@
 WebXR でクリックして疑似的に歩いて回るような体験をできるようにしたプロジェクトです。  
 Meta Quest 3 のブラウザで動きます。PC のブラウザでも見ることができます。
 
+**プレビュー: <https://ft-lab.github.io/VR180_apartment_walkthrough/>**
+
+Quest 3 のブラウザでこのアドレスを開き、「ENTER VR」を押すと VR で見ることができます。
+
 | | | |
 |---|---|---|
 | ![あおぎり通り](docs/images/aogiri.jpg) | ![15 号館](docs/images/b15.jpg) | ![勝手口の外](docs/images/katteguchi.jpg) |
@@ -63,7 +67,7 @@ VR180 の画像はこのリポジトリに入れていません。公開して�
 
 - [kit-app-template](https://github.com/NVIDIA-Omniverse/kit-app-template)（NVIDIA Omniverse Kit の UI 環境）
   - 木や草などは、Kit から使えるアセットを配置しています
-- LLM から Omniverse に接続するエクステンション（非公開）
+- LLM から Omniverse に接続するエクステンション（セキュリティの観点から非公開）
 - Claude Opus 5.5 / 5.6（Anthropic）
 
 ## クレジット
