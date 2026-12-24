@@ -6,15 +6,11 @@
   "description": "WebXR (three.js) walkthrough of the Doujunkai Daikanyama apartments from VR180 side-by-side images (Quest 3 browser over LAN)",
   "type": "module",
   "scripts": {
-    "setup": "node scripts/copy-three.mjs",
     "cert": "node scripts/make-cert.mjs",
     "start": "node scripts/server.mjs",
     "start:http": "node scripts/server.mjs --http",
     "font": "python scripts/make_font.py",
     "images": "node scripts/deploy-images.mjs"
-  },
-  "dependencies": {
-    "three": "0.170.0"
   },
   "devDependencies": {
     "wrangler": "4.177.0"

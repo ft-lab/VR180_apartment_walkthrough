@@ -16,14 +16,12 @@
     #loading { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 13px;
       background: rgba(0, 0, 0, 0.55); padding: 6px 10px; border-radius: 6px; display: none; }
   </style>
-  <!-- three.js: the local copy (npm run setup). For the published version, point these at a CDN, e.g.
-       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"  (README.md) -->
+  <!-- three.js from a CDN, its version fixed (the same number in both lines) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "./vendor/three/build/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>

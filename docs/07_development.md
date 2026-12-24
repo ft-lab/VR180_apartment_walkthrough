@@ -3,7 +3,7 @@
 ## 1. ファイルの構成
 
 ```
-index.html              ページ（three.js の importmap）
+index.html              ページ（three.js の読み込み先もここ）
 src/main.js             操作・移動・履歴（戻る）
 src/panorama.js         VR180 の表示（左右の目ごとの半球）
 src/images.js           VR180 の画像の置き場所（この PC か Cloudflare か）
@@ -18,7 +18,7 @@ fonts/                  日本語フォント（使う文字だけ）と、そ�
 scripts/server.mjs      手元で確かめるための配信サーバー
 scripts/deploy-images.mjs  VR180 の画像の公開
 cloudflare/             画像と一緒に置くファイル（検索に出さない設定、404 のページ）
-scripts/                ほかに、three.js のコピー、証明書とフォントの作成
+scripts/                ほかに、証明書とフォントの作成
 docs/                   ドキュメントと、その画像
 LICENSE                 プログラムのライセンス（MIT）
 LICENSE-CONTENT.md      画像・図・文章の利用条件（再利用の許可なし）
@@ -59,7 +59,7 @@ LICENSE-CONTENT.md      画像・図・文章の利用条件（再利用の許�
 画像は Cloudflare Pages に置いています。Git に入れないのは、差し替えるたびに古い画像が履歴に残り、容量が増え続けるためです。
 
 ```shell
-npm install                 # 公開に使う Wrangler も入る（約 230 MB）
+npm install                 # 公開に使う Wrangler を入れる（約 200 MB）
 npx wrangler login --use-keyring --scopes account:read user:read pages:write
 npm run images              # 公開中の画像と比べる（何も変えない）
 npm run images -- --yes     # 公開する
@@ -95,5 +95,5 @@ npm run font            # python scripts/make_font.py [NotoSansJP の可変フ�
 - `resources/vr180/`（VR180 の画像。Cloudflare Pages から配信）
 - `certs/`（秘密鍵を含む証明書）
 - `.wrangler/`・`.env`（Cloudflare の作業用のファイルと、認証情報が入りうるもの）
-- `vendor/`・`node_modules/`（three.js。`npm install` と `npm run setup` で作られます）
+- `node_modules/`（画像の公開に使う Wrangler。`npm install` で作られます）
 - `AGENTS.md`・`CLAUDE.md`（作業用の内部メモ）

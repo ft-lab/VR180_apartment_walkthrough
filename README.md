@@ -32,17 +32,15 @@ WebXR で歩いて回れるようにしたプロジェクトです。Meta Quest 
 Node.js（18 以降）と、OpenSSL（Git for Windows に付属）を使います。
 
 ```shell
-npm install --omit=dev   # three.js を取得
-npm run setup            # three.js の使う部分を vendor/ にコピー
-npm run cert             # LAN 用の自己署名証明書を作る
-npm start                # https://<この PC の IP>:8443/ で配信
+npm run cert         # LAN 用の自己署名証明書を作る
+npm start            # https://<この PC の IP>:8443/ で配信
 ```
 
 表示されたアドレスを Quest 3 のブラウザで開き、「ENTER VR」を押します。
 PC だけで見るときは `npm run start:http` を実行して、`http://localhost:8080/` を開きます。
 
-VR180 の画像はこのリポジトリに入れていません。公開しているもの（Cloudflare Pages の `ft-lab-doujyunkai.pages.dev`）を自動で読み込むので、
-インターネットへの接続が必要です。
+VR180 の画像はこのリポジトリに入れていません。公開しているもの（Cloudflare Pages の `ft-lab-doujyunkai.pages.dev`）を自動で読み込みます。
+表示に使う three.js も CDN から読み込むので、インターネットへの接続が必要です。
 
 くわしい使い方は [docs/01_usage.md](docs/01_usage.md) を見てください。
 

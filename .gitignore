@@ -1,6 +1,4 @@
 node_modules/
-# three.js copied locally by `npm run setup` (the published version loads it from a CDN)
-vendor/
 # the local self-signed certificate (`npm run cert`)
 certs/
 # the VR180 images: served from Cloudflare Pages (`npm run images`)

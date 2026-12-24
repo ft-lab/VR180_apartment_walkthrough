@@ -5,15 +5,13 @@
 - Meta Quest 3（VR で見るとき）。PC のブラウザだけでも見られます。
 - Node.js 18 以降
 - OpenSSL（Git for Windows に付属のもので動きます）
-- インターネットへの接続（VR180 の画像を読み込むため）
+- インターネットへの接続（VR180 の画像と three.js を読み込むため）
 
 ## 2. 準備
 
 ```shell
-npm install --omit=dev   # three.js（0.170.0）を node_modules に取得
-npm run setup            # three.js の使う部分を vendor/three にコピー
-npm run cert             # LAN 用の自己署名証明書を certs/ に作る
-npm start                # https://<この PC の IP>:8443/ で配信
+npm run cert         # LAN 用の自己署名証明書を certs/ に作る
+npm start            # https://<この PC の IP>:8443/ で配信
 ```
 
 - WebXR は安全な接続（HTTPS か localhost）でしか動きません。そのため、Quest 3 から見るときは HTTPS で配信します。
@@ -84,13 +82,7 @@ npm run start:http   # http://localhost:8080/
 
 ## 6. Web で公開するとき
 
-three.js のコピー（`vendor/`）は Git に含めていません。GitHub Pages などで公開するときは、`index.html` の importmap を CDN に変えます。
-
-```json
-"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-```
-
+このリポジトリのファイルは、GitHub Pages などにそのまま置けば動きます。ビルドは要りません。
 HTTPS で配信されるので、証明書を作らなくても Quest 3 で開けます。
 
 ## 7. 困ったとき
@@ -99,7 +91,7 @@ HTTPS で配信されるので、証明書を作らなくても Quest 3 で開�
 |---|---|
 | Quest 3 でページが開かない | PC と同じネットワークか、ファイアウォールで Node.js を許可したか |
 | 「ENTER VR」が出ない | `https://` で開いているか（`http://` では PC の localhost だけ動きます） |
-| 画面が真っ黒 | `npm run setup` を実行して `vendor/three` ができているか |
+| 画面が真っ黒 | インターネットにつながっているか（three.js を CDN から読み込みます） |
 | IP が変わって警告が増えた | `npm run cert` を実行し直して、`npm start` をやり直す |
 | 前の画像のまま変わらない | ページを読み込み直す |
 | ページは出るが景色が出ない | インターネットにつながっているか。`?images=local` のときは `resources/vr180/` に画像があるか |
