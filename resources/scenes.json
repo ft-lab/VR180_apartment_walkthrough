@@ -46,7 +46,123 @@
       ],
       "yaw": -90.0,
       "floor": "site",
-      "links": []
+      "links": [
+        "Aogiri3"
+      ]
+    },
+    "Aogiri3": {
+      "title": "あおぎり通り（23 号館の店の前）",
+      "image": "resources/vr180/VR_Doujyunkai_Aogiri3_180_LR.jpg",
+      "position": [
+        -27.8,
+        1.557,
+        -2.52
+      ],
+      "yaw": -82.1,
+      "floor": "site",
+      "links": [
+        "Aogiri4"
+      ]
+    },
+    "Aogiri4": {
+      "title": "あおぎり通り（16 号館の前）",
+      "image": "resources/vr180/VR_Doujyunkai_Aogiri4_180_LR.jpg",
+      "position": [
+        2.74,
+        1.556,
+        -7.57
+      ],
+      "yaw": -82.6,
+      "floor": "site",
+      "links": [
+        "Plaza"
+      ]
+    },
+    "Plaza": {
+      "title": "食堂前の三角広場",
+      "image": "resources/vr180/VR_Doujyunkai_Plaza_180_LR.jpg",
+      "position": [
+        26.5,
+        0.938,
+        -17.5
+      ],
+      "yaw": -90.0,
+      "floor": "site",
+      "links": [
+        "PlazaStairs",
+        "Yuen"
+      ]
+    },
+    "PlazaStairs": {
+      "title": "広場の大階段の下",
+      "image": "resources/vr180/VR_Doujyunkai_PlazaStairs_180_LR.jpg",
+      "position": [
+        45.6,
+        -0.588,
+        -5.2
+      ],
+      "yaw": 38.5,
+      "floor": "site",
+      "links": [
+        "Plaza"
+      ]
+    },
+    "Yuen": {
+      "title": "児童遊園",
+      "image": "resources/vr180/VR_Doujyunkai_Yuen_180_LR.jpg",
+      "position": [
+        37.0,
+        0.435,
+        5.6
+      ],
+      "yaw": -44.6,
+      "floor": "site",
+      "links": [
+        "Suzukake1"
+      ]
+    },
+    "Suzukake1": {
+      "title": "すずかけ通りと中坂の辻",
+      "image": "resources/vr180/VR_Doujyunkai_Suzukake1_180_LR.jpg",
+      "position": [
+        48.5,
+        0.081,
+        7.6
+      ],
+      "yaw": 111.2,
+      "floor": "site",
+      "links": [
+        "Suzukake2",
+        "Yuen"
+      ]
+    },
+    "Suzukake2": {
+      "title": "すずかけ通り（13 号館の前）",
+      "image": "resources/vr180/VR_Doujyunkai_Suzukake2_180_LR.jpg",
+      "position": [
+        10.74,
+        1.188,
+        21.19
+      ],
+      "yaw": 100.7,
+      "floor": "site",
+      "links": [
+        "Suzukake3"
+      ]
+    },
+    "Suzukake3": {
+      "title": "すずかけ通り（8 号館の前）",
+      "image": "resources/vr180/VR_Doujyunkai_Suzukake3_180_LR.jpg",
+      "position": [
+        -22.88,
+        1.022,
+        26.08
+      ],
+      "yaw": 95.4,
+      "floor": "site",
+      "links": [
+        "B15Front"
+      ]
     },
     "B21East1": {
       "title": "21 号館の東の通路（北）",
@@ -409,28 +525,21 @@
       "position": [
         -58.025,
         4.23,
-        18.07
+        19.85
       ],
       "yaw": 0.0,
       "floor": "2F",
       "links": [
-        {
-          "to": "P2A_Door",
-          "dir": [
-            56,
-            -8
-          ],
-          "dist": 1.3
-        }
+        "P2A_Door"
       ]
     },
     "P2A_Door": {
       "title": "P2A の玄関の前",
       "image": "resources/vr180/VR_Doujyunkai_P2A_Door_180_LR.jpg",
       "position": [
-        -58.44,
+        -58.38,
         4.23,
-        17.33
+        18.82
       ],
       "yaw": 90.0,
       "floor": "2F",
@@ -439,9 +548,9 @@
           "to": "P2A_Genkan",
           "dir": [
             2,
-            -8
+            -10
           ],
-          "dist": 1.6
+          "dist": 1.4
         }
       ]
     },
@@ -449,15 +558,30 @@
       "title": "P2A の玄関",
       "image": "resources/vr180/VR_Doujyunkai_P2A_Genkan_180_LR.jpg",
       "position": [
-        -59.43,
+        -59.5,
         4.231,
-        16.88
+        18.8
       ],
-      "yaw": 132.8,
+      "yaw": 90.0,
       "floor": "2F",
       "links": [
-        "P2A_Kitchen",
-        "P2A_Room45"
+        "P2A_Room45",
+        {
+          "to": "P2A_Kitchen",
+          "dir": [
+            -76,
+            -10
+          ],
+          "dist": 1.3
+        },
+        {
+          "to": "P2A_Benjo",
+          "dir": [
+            74,
+            -10
+          ],
+          "dist": 1.6
+        }
       ]
     },
     "P2A_Room45": {
@@ -504,42 +628,53 @@
       "title": "P2A の台所",
       "image": "resources/vr180/VR_Doujyunkai_P2A_Kitchen_180_LR.jpg",
       "position": [
-        -59.536,
+        -59.68,
         4.231,
-        18.29
+        17.68
       ],
-      "yaw": 180.0,
+      "yaw": -59.3,
       "floor": "2F",
       "links": [
-        "P2A_Benjo",
         {
-          "to": "P2A_Room6",
+          "to": "P2A_Balcony",
           "dir": [
-            -26,
-            -9
+            66,
+            -8
           ],
-          "dist": 2.4
+          "dist": 1.6
         }
       ]
+    },
+    "P2A_Balcony": {
+      "title": "P2A の裏のバルコニー",
+      "image": "resources/vr180/VR_Doujyunkai_P2A_Balcony_180_LR.jpg",
+      "position": [
+        -59.85,
+        4.2,
+        15.92
+      ],
+      "yaw": 0.0,
+      "floor": "2F",
+      "links": []
     },
     "P2A_Benjo": {
       "title": "P2A の便所の前",
       "image": "resources/vr180/VR_Doujyunkai_P2A_Benjo_180_LR.jpg",
       "position": [
-        -60.12,
-        4.251,
-        20.36
+        -59.77,
+        4.29,
+        20.2
       ],
-      "yaw": 180.0,
+      "yaw": -180.0,
       "floor": "2F",
       "links": [
         {
           "to": "P2A_Room6",
           "dir": [
-            -72,
+            -50,
             -14
           ],
-          "dist": 1.4
+          "dist": 1.3
         }
       ]
     },
