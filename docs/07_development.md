@@ -37,7 +37,7 @@ LICENSE-CONTENT.md      画像・図・文章の利用条件（再利用の許�
 "P2A_Roof": {
   "title": "翼の屋上",
   "image": "resources/vr180/VR_Doujyunkai_P2A_Roof_180_LR.jpg",
-  "position": [-64.03, 4.401, 17.91],
+  "position": [-64.98, 4.401, 17.91],
   "yaw": 90.0,
   "floor": "2F",
   "links": []
