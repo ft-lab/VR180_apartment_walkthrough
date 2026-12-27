@@ -60,6 +60,7 @@ VR180 の画像はこのリポジトリに入れていません。公開して�
 | [docs/05_references.md](docs/05_references.md) | 参考文献・史料 |
 | [docs/06_vr180.md](docs/06_vr180.md) | VR180 の作り方と、撮影地点の一覧 |
 | [docs/07_development.md](docs/07_development.md) | ファイルの構成、地点の足し方 |
+| [CHANGELOG.md](CHANGELOG.md) | 変更履歴 |
 
 ## 開発環境
 
