@@ -10,9 +10,8 @@ Quest 3 のブラウザでこのアドレスを開き、「ENTER VR」を押す�
 
 | | | |
 |---|---|---|
-| ![あおぎり通り](docs/images/aogiri.jpg) | ![15 号館](docs/images/b15.jpg) | ![食堂前の三角広場](docs/images/shokudou.jpg) |
-| ![23 号館の売店](docs/images/baiten.jpg) | ![児童遊園](docs/images/yuen.jpg) | ![勝手口の外](docs/images/katteguchi.jpg) |
-| ![食事室](docs/images/room6.jpg) | ![台所](docs/images/kitchen.jpg) | ![翼の屋上](docs/images/roof.jpg) |
+| ![すずかけ通り](docs/images/suzukake.jpg) | ![15 号館](docs/images/b15.jpg) | ![広場の大階段と食堂](docs/images/hiroba.jpg) |
+| ![23 号館の売店](docs/images/baiten.jpg) | ![食事室](docs/images/room6.jpg) | ![台所](docs/images/kitchen.jpg) |
 
 - 時代は **昭和 35 年（1960 年）ごろの夏の昼** に設定しています。
 - 団地の通りと、15 号館の 1 階・2 階の住戸 1 戸ずつを、42 か所の VR180 でつないでいます。食堂と店は、外からガラス越しに中が見えます。
