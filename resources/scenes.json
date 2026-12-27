@@ -327,7 +327,7 @@
       "position": [
         -63.5,
         1.65,
-        20.29
+        19.9
       ],
       "yaw": -90.0,
       "floor": "1F",
@@ -335,15 +335,15 @@
         {
           "to": "P1A_Tsuro",
           "dir": [
-            76,
-            -10
+            78,
+            -12
           ],
           "dist": 1.4
         },
         {
           "to": "P1A_Benjo",
           "dir": [
-            -62,
+            -58,
             -12
           ],
           "dist": 1.0
@@ -355,9 +355,9 @@
       "title": "P1A の便所の前",
       "image": "resources/vr180/VR_Doujyunkai_P1A_Benjo_180_LR.jpg",
       "position": [
-        -63.31,
-        1.65,
-        20.72
+        -63.04,
+        1.71,
+        20.21
       ],
       "yaw": -180.0,
       "floor": "1F",
@@ -367,9 +367,9 @@
       "title": "P1A の通路",
       "image": "resources/vr180/VR_Doujyunkai_P1A_Tsuro_180_LR.jpg",
       "position": [
-        -63.31,
+        -63.25,
         1.71,
-        18.96
+        18.74
       ],
       "yaw": 0.0,
       "floor": "1F",
@@ -382,9 +382,9 @@
       "title": "P1A の翼の 4 畳半",
       "image": "resources/vr180/VR_Doujyunkai_P1A_Wing_180_LR.jpg",
       "position": [
-        -64.12,
+        -64.16,
         1.722,
-        17.91
+        18.35
       ],
       "yaw": 90.0,
       "floor": "1F",

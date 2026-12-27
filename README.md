@@ -10,11 +10,11 @@ Quest 3 のブラウザでこのアドレスを開き、「ENTER VR」を押す�
 
 | | | |
 |---|---|---|
-| ![あおぎり通り](docs/images/aogiri.jpg) | ![15 号館](docs/images/b15.jpg) | ![勝手口の外](docs/images/katteguchi.jpg) |
-| ![食事室](docs/images/room6.jpg) | ![台所](docs/images/kitchen.jpg) | ![翼の屋上](docs/images/roof.jpg) |
+| ![すずかけ通り](docs/images/suzukake.jpg) | ![15 号館](docs/images/b15.jpg) | ![広場の大階段と食堂](docs/images/hiroba.jpg) |
+| ![23 号館の売店](docs/images/baiten.jpg) | ![食事室](docs/images/room6.jpg) | ![台所](docs/images/kitchen.jpg) |
 
 - 時代は **昭和 35 年（1960 年）ごろの夏の昼** に設定しています。
-- 団地の通りと、15 号館の 1 階・2 階の住戸 1 戸ずつを、42 か所の VR180 でつないでいます。
+- 団地の通りと、15 号館の 1 階・2 階の住戸 1 戸ずつを、42 か所の VR180 でつないでいます。食堂と店は、外からガラス越しに中が見えます。
 - 文献・図面・写真で確かめられる所はそれに合わせ、史料が見つからない所は当時の一般的な形で補っています。
   **どこが史料のとおりで、どこが推定かは [docs/03_research.md](docs/03_research.md) に書いています。**
   実際の建物をそのまま写したものではありません。たとえば、はじめの場所にある団地の入口の門柱と銘板は、記録が見つからず、想像で作ったものです。
@@ -60,6 +60,7 @@ VR180 の画像はこのリポジトリに入れていません。公開して�
 | [docs/05_references.md](docs/05_references.md) | 参考文献・史料 |
 | [docs/06_vr180.md](docs/06_vr180.md) | VR180 の作り方と、撮影地点の一覧 |
 | [docs/07_development.md](docs/07_development.md) | ファイルの構成、地点の足し方 |
+| [CHANGELOG.md](CHANGELOG.md) | 変更履歴 |
 
 ## 開発環境
 
