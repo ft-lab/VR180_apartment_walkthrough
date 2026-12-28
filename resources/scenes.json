@@ -104,8 +104,35 @@
       "yaw": 38.5,
       "floor": "site",
       "links": [
-        "Plaza"
+        "Plaza",
+        "Itou1"
       ]
+    },
+    "Itou1": {
+      "title": "いてふ通りの入口",
+      "image": "resources/vr180/VR_Doujyunkai_Itou1_180_LR.jpg",
+      "position": [
+        20.6,
+        1.428,
+        -25.7
+      ],
+      "yaw": 45.0,
+      "floor": "site",
+      "links": [
+        "Itou2"
+      ]
+    },
+    "Itou2": {
+      "title": "共同浴場の前",
+      "image": "resources/vr180/VR_Doujyunkai_Itou2_180_LR.jpg",
+      "position": [
+        13.98,
+        1.555,
+        -31.22
+      ],
+      "yaw": 131.0,
+      "floor": "site",
+      "links": []
     },
     "Yuen": {
       "title": "児童遊園",
