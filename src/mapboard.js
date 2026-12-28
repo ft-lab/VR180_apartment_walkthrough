@@ -4,7 +4,7 @@
 // corner of the sheet (野外 / 1F / 2F) switch the map; X on the left controller (M on the desktop) steps through them.
 // Arriving at an indoor viewpoint turns the sheet to its floor; an outdoor viewpoint keeps the map shown if it is on
 // it (the viewpoints around building 15 are on both the site map and the 1F plan), else turns to the site map.
-// The back of the sheet is blank, soiled old paper.
+// The back of the sheet is blank: coarse straw paper (わら半紙), a little soiled, drawn for each sheet size.
 // Each map is baked once into a canvas at the start (the paper with the SVG multiplied onto it: drawing an SVG - its
 // text is glyph outlines, no fonts needed - is the slow part); a redraw then only copies that bitmap and draws the dots,
 // the tabs and the text. The SVGs are drawn in world centimetres (svg x = X, svg y = Z, no rotation: the estate's map
@@ -24,9 +24,8 @@ function rand(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-function agedPaper(w, h, seed, grime = 0) {
-  // yellowed paper: a warm base, fibres and grain, a few stains and foxing spots, darkened edges, two old folds;
-  // grime (0..1): more handling dirt (grey smudges and thumb marks near the edges, more foxing) for the back
+function agedPaper(w, h, seed) {
+  // yellowed paper: a warm base, fibres and grain, a few stains and foxing spots, darkened edges, two old folds
   const cv = document.createElement("canvas");
   cv.width = w;
   cv.height = h;
@@ -89,41 +88,6 @@ function agedPaper(w, h, seed, grime = 0) {
     ctx.arc(r() * w, r() * h, 1 + r() * 4, 0, Math.PI * 2);
     ctx.fill();
   }
-  // handling dirt: grey-brown smudges, denser towards the edges where the sheet is held, and thumb marks
-  for (let i = 0; i < Math.round(40 * grime); i++) {
-    const edge = r() < 0.7;
-    const x = edge ? (r() < 0.5 ? r() * 0.18 : 1 - r() * 0.18) * w : r() * w;
-    const y = r() * h;
-    const rad = (0.015 + r() * 0.05) * w;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-    const a = 0.04 + r() * 0.08;
-    g.addColorStop(0, `rgba(80, 70, 55, ${a})`);
-    g.addColorStop(1, "rgba(80, 70, 55, 0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-  }
-  for (let i = 0; i < Math.round(6 * grime); i++) {
-    // a thumb mark: a soft oval of faint concentric ridges
-    const x = (r() < 0.5 ? 0.04 + r() * 0.1 : 0.86 + r() * 0.1) * w;
-    const y = (0.15 + r() * 0.7) * h;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(r() * Math.PI);
-    for (let k = 0; k < 9; k++) {
-      ctx.strokeStyle = `rgba(70, 60, 45, ${0.025 + r() * 0.03})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 10 + k * 5, 14 + k * 6.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  for (let i = 0; i < Math.round(60 * grime); i++) {
-    ctx.fillStyle = `rgba(130, 85, 40, ${0.1 + r() * 0.25})`;
-    ctx.beginPath();
-    ctx.arc(r() * w, r() * h, 1 + r() * 5, 0, Math.PI * 2);
-    ctx.fill();
-  }
   // folds: a light ridge beside a dark crease
   for (const [x0, y0, x1, y1] of [[w / 2, 0, w / 2, h], [0, h / 2, w, h / 2]]) {
     ctx.strokeStyle = "rgba(90, 65, 35, 0.22)";
@@ -145,6 +109,112 @@ function agedPaper(w, h, seed, grime = 0) {
   e.addColorStop(1, "rgba(110, 70, 30, 0.45)");
   ctx.fillStyle = e;
   ctx.fillRect(0, 0, w, h);
+  return cv;
+}
+
+// a small canvas of random greys, scaled up smoothly: the uneven thickness of cheap paper
+function clouds(ctx, w, h, cell, alpha, r) {
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(w / cell) + 1;
+  c.height = Math.ceil(h / cell) + 1;
+  const cc = c.getContext("2d");
+  const img = cc.createImageData(c.width, c.height);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const dark = r() < 0.5;
+    img.data[i] = dark ? 96 : 255;
+    img.data[i + 1] = dark ? 82 : 250;
+    img.data[i + 2] = dark ? 56 : 232;
+    img.data[i + 3] = r() * 255 * alpha;
+  }
+  cc.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(c, 0, 0, c.width * cell, c.height * cell);
+}
+
+function strawPaper(w, h, seed) {
+  // わら半紙: greyish brown, rough and uneven, with short bits of straw in it; plain, lightly soiled by handling
+  const cv = document.createElement("canvas");
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext("2d");
+  const r = rand(seed);
+  const u = w / 1536; // sizes below are for a sheet 1536 px wide (45 px = 1 cm)
+  const area = (w * h) / (1536 * 1536);
+  ctx.fillStyle = "#c9bb99";
+  ctx.fillRect(0, 0, w, h);
+  clouds(ctx, w, h, 190 * u, 0.16, r);
+  clouds(ctx, w, h, 46 * u, 0.13, r);
+  clouds(ctx, w, h, 13 * u, 0.12, r);
+  clouds(ctx, w, h, 5 * u, 0.2, r);
+  // coarse grain
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (r() - 0.5) * 30;
+    d[i] += n;
+    d[i + 1] += n;
+    d[i + 2] += n * 0.9;
+  }
+  ctx.putImageData(img, 0, 0);
+  // pulp fibres (fine, bent) and bits of straw (short, thicker, some pale and some dark)
+  ctx.lineCap = "round";
+  const fibre = (n, l0, l1, w0, w1, colour) => {
+    for (let i = 0; i < n * area; i++) {
+      const x = r() * w;
+      const y = r() * h;
+      const a = r() * Math.PI * 2;
+      const l = (l0 + r() * (l1 - l0)) * u;
+      const b = a + (r() - 0.5) * 1.3;
+      ctx.strokeStyle = colour();
+      ctx.lineWidth = (w0 + r() * (w1 - w0)) * u;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5, x + Math.cos(b) * l, y + Math.sin(b) * l);
+      ctx.stroke();
+    }
+  };
+  fibre(9000, 8, 34, 0.7, 1.3, () => `rgba(96, 78, 48, ${0.06 + r() * 0.13})`);
+  fibre(6000, 8, 30, 0.7, 1.4, () => `rgba(250, 240, 212, ${0.08 + r() * 0.16})`);
+  fibre(620, 5, 20, 1.4, 3.0, () => `rgba(122, 92, 44, ${0.22 + r() * 0.3})`);
+  fibre(300, 5, 17, 1.4, 3.0, () => `rgba(232, 212, 158, ${0.35 + r() * 0.35})`);
+  fibre(130, 2, 7, 1.4, 2.8, () => `rgba(62, 48, 30, ${0.35 + r() * 0.3})`);
+  // light handling dirt: soft grey-brown smudges, mostly near the edges where the sheet is held
+  for (let i = 0; i < 34; i++) {
+    const edge = r() < 0.75;
+    const x = (edge ? (r() < 0.5 ? r() * 0.14 : 1 - r() * 0.14) : r()) * w;
+    const y = r() * h;
+    const rad = (0.02 + r() * 0.06) * w;
+    const a = 0.07 + r() * 0.1;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(r() * Math.PI);
+    ctx.scale(1, 0.4 + r() * 0.5);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+    g.addColorStop(0, `rgba(70, 58, 42, ${a})`);
+    g.addColorStop(0.5, `rgba(70, 58, 42, ${a * 0.55})`);
+    g.addColorStop(1, "rgba(70, 58, 42, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(-rad, -rad, rad * 2, rad * 2);
+    ctx.restore();
+  }
+  // the folds of the front, seen from behind (the ridge and the crease change places)
+  for (const [x, y, fw, fh] of [[w / 2, 0, 2.5 * u, h], [0, h / 2, w, 2.5 * u]]) {
+    ctx.fillStyle = "rgba(255, 248, 226, 0.34)";
+    ctx.fillRect(x, y, fw, fh);
+    ctx.fillStyle = "rgba(80, 62, 38, 0.2)";
+    ctx.fillRect(x + (fw < fh ? fw : 0), y + (fw < fh ? 0 : fh), fw, fh);
+  }
+  // edges browned by light and air: a narrow band along each side
+  for (const [x0, y0, x1, y1] of [[0, 0, 1, 0], [w, 0, -1, 0], [0, 0, 0, 1], [0, h, 0, -1]]) {
+    const b = 70 * u;
+    const g = ctx.createLinearGradient(x0, y0, x0 + x1 * b, y0 + y1 * b);
+    g.addColorStop(0, "rgba(112, 78, 38, 0.3)");
+    g.addColorStop(0.35, "rgba(112, 78, 38, 0.1)");
+    g.addColorStop(1, "rgba(112, 78, 38, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
   return cv;
 }
 
@@ -176,11 +246,11 @@ export class MapBoard {
   constructor(data) {
     this.data = data;
     this.floor = "site";
-    this.plans = {}; // floor -> {vbX, vbY, vbW, vbH, image, w, h, scale, sheet, canvas, texture}
+    this.plans = {}; // floor -> {vbX, vbY, vbW, vbH, image, w, h, scale, sheet, canvas, texture, backTexture}
     this.currentId = null;
     this.group = new THREE.Group();
     this.mesh = null; // the front (the map)
-    this.back = null; // the blank back
+    this.back = null; // the blank back (straw paper)
     this.dots = []; // [{id, x, y}] on the canvas of the map shown
     this.tabs = []; // [{floor, x, y, w, h}]
     this.hover = null; // {id} or {tab}
@@ -208,9 +278,19 @@ export class MapBoard {
       p.texture = new THREE.CanvasTexture(p.canvas);
       p.texture.colorSpace = THREE.SRGBColorSpace;
       p.texture.anisotropy = 8;
+      // the back, in the sheet's own proportions (1F and 2F are the same size and share one)
+      const same = Object.values(this.plans).find((q) => q.h === p.h);
+      if (same) {
+        p.backTexture = same.backTexture;
+      } else {
+        const bw = 1536;
+        p.backTexture = new THREE.CanvasTexture(strawPaper(bw, Math.round((bw * p.h) / p.w), 2207 + seed));
+        p.backTexture.colorSpace = THREE.SRGBColorSpace;
+        p.backTexture.anisotropy = 8;
+      }
       this.plans[f] = p;
     }
-    // one unit plane scaled to the sheet shown. The front (the map) and the back (blank, soiled paper): each one-sided,
+    // one unit plane scaled to the sheet shown. The front (the map) and the back (blank straw paper): each one-sided,
     // so a ray only picks the face it meets (transparent, though opaque: drawn in the transparent pass after the
     // hotspots - renderOrder 20 > 10 - which are transparent and skip the depth test, so the sheet held in the hand
     // covers the hotspots behind it)
@@ -220,10 +300,7 @@ export class MapBoard {
     this.mesh.userData.mapboard = this;
     this.mesh.renderOrder = 20;
     this.group.add(this.mesh);
-    const backTex = new THREE.CanvasTexture(agedPaper(CANVAS_W >> 1, CANVAS_W >> 1, 2207, 1.0));
-    backTex.colorSpace = THREE.SRGBColorSpace;
-    backTex.anisotropy = 8;
-    this.back = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ map: backTex, side: THREE.FrontSide, toneMapped: false, transparent: true }));
+    this.back = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ side: THREE.FrontSide, toneMapped: false, transparent: true }));
     this.back.rotation.y = Math.PI;
     this.back.renderOrder = 20;
     this.group.add(this.back);
@@ -258,6 +335,8 @@ export class MapBoard {
     this.mesh.material.map = p.texture;
     this.mesh.material.needsUpdate = true;
     this.mesh.scale.set(SHEET_W, (SHEET_W * p.h) / p.w, 1);
+    this.back.material.map = p.backTexture;
+    this.back.material.needsUpdate = true;
     this.back.scale.copy(this.mesh.scale);
     this.draw();
   }
