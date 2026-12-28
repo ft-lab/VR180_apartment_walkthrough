@@ -89,6 +89,7 @@
       "yaw": -90.0,
       "floor": "site",
       "links": [
+        "Shokudou",
         "PlazaStairs",
         "Yuen"
       ]
@@ -102,6 +103,21 @@
         -5.2
       ],
       "yaw": 38.5,
+      "floor": "site",
+      "links": [
+        "Plaza",
+        "Itou1"
+      ]
+    },
+    "Shokudou": {
+      "title": "代官山食堂の前",
+      "image": "resources/vr180/VR_Doujyunkai_Shokudou_180_LR.jpg",
+      "position": [
+        38.9,
+        0.569,
+        -15.0
+      ],
+      "yaw": 64.2,
       "floor": "site",
       "links": [
         "Plaza",
