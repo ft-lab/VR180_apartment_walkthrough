@@ -29,7 +29,7 @@ Quest 3 のブラウザでこのアドレスを開き、「ENTER VR」を押す�
 | Claude Opus | 史料の調査、寸法の読み取り、建物・家具・テクスチャの作成、アセットの配置、VR180 の撮影と仕上げ、Web アプリとドキュメントの作成 |
 | 作者（ft-lab） | 題材と時代の設定、撮影する地点の指定、仕上がりの確認と修正の指示、Quest 3 での確認 |
 
-形とテクスチャは、Claude が書いたプログラムで作っています。木や草の一部と空の画像は、既存のアセットです。
+形とテクスチャは、Claude が書いたプログラムで作っています。生け垣や鉢植えなど植物の一部と空の画像は、既存のアセットです。
 調べた内容にも LLM の読み違いが含まれている可能性があります。
 
 ## はじめかた
@@ -67,7 +67,7 @@ VR180 の画像はこのリポジトリに入れていません。公開して�
 3D モデルの制作と VR180 の撮影に使ったものです。
 
 - [kit-app-template](https://github.com/NVIDIA-Omniverse/kit-app-template)（NVIDIA Omniverse Kit の UI 環境）
-  - 木や草などは、Kit から使えるアセットを配置しています
+  - 生け垣や鉢植えなど植物の一部は、Kit から使えるアセットを配置しています
 - LLM から Omniverse に接続するエクステンション（セキュリティの観点から非公開）
 - Claude Opus 5.5 / 5.6（Anthropic）
 
@@ -76,7 +76,7 @@ VR180 の画像はこのリポジトリに入れていません。公開して�
 - 企画・制作: ft-lab
 - 調査・モデリング・VR180 画像・図・プログラム: Claude Opus（ft-lab の指示で作成）
 - 空の画像: [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)（Poly Haven、CC0）
-- 木と生け垣など植物の一部: NVIDIA Omniverse の Vegetation アセット。公開しているのはレンダリングした VR180 画像だけで、アセットのファイルは含みません
+- 生け垣や鉢植えなど植物の一部: NVIDIA Omniverse の Vegetation アセット。公開しているのはレンダリングした VR180 画像だけで、アセットのファイルは含みません
 - 食事室（P2A の 6 畳）: 江戸東京博物館の「同潤会代官山アパートメント」の再現展示を一部参考にしました。展示を写したものではなく、展示の写真も含みません
 - 表示: [three.js](https://threejs.org/)（MIT License）
 - 日本語フォント: Noto Sans JP（SIL Open Font License 1.1、[fonts/OFL.txt](fonts/OFL.txt)）
