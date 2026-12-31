@@ -4,6 +4,15 @@
 
 史料のとおりの所と推定の所の区別は [docs/03_research.md](docs/03_research.md)、撮影地点の一覧は [docs/06_vr180.md](docs/06_vr180.md) にあります。
 
+## 2026-12-31
+
+屋外の 4 地点を、RTX Real-Time 2.0 からパストレーシングに切り替えました。地点の数は 45 のままです。
+
+### 変更
+
+- **描き方**: 食堂のまわりの 3 地点（`Plaza`、`PlazaStairs`、`Shokudou`）と、児童遊園（`Yuen`）。
+  屋外の 25 地点のうち、切り替えたのは 17 地点、残りは 8 地点です（[#19](https://github.com/ft-lab/VR180_apartment_walkthrough/issues/19)）
+
 ## 2026-12-30（2 回目）
 
 屋外の 6 地点を、RTX Real-Time 2.0 からパストレーシングに切り替えました。地点の数は 45 のままです。
