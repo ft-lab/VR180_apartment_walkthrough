@@ -163,9 +163,23 @@
       "yaw": 40.9,
       "floor": "site",
       "links": [
-        "Sento2",
+        {
+          "to": "Sento2",
+          "dir": [
+            12,
+            -9
+          ],
+          "dist": 2.7
+        },
         "Sento3",
-        "Itou2"
+        {
+          "to": "Itou2",
+          "dir": [
+            -76,
+            -6
+          ],
+          "dist": 6.0
+        }
       ]
     },
     "Sento2": {
