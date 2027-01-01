@@ -148,6 +148,48 @@
       ],
       "yaw": 131.0,
       "floor": "site",
+      "links": [
+        "Sento1"
+      ]
+    },
+    "Sento1": {
+      "title": "共同浴場の通路",
+      "image": "resources/vr180/VR_Doujyunkai_Sento1_180_LR.jpg",
+      "position": [
+        9.17,
+        1.528,
+        -26.13
+      ],
+      "yaw": 40.9,
+      "floor": "site",
+      "links": [
+        "Sento2",
+        "Sento3",
+        "Itou2"
+      ]
+    },
+    "Sento2": {
+      "title": "共同浴場の脱衣場",
+      "image": "resources/vr180/VR_Doujyunkai_Sento2_180_LR.jpg",
+      "position": [
+        4.124,
+        1.76,
+        -29.202
+      ],
+      "yaw": 91.4,
+      "floor": "site",
+      "links": []
+    },
+    "Sento3": {
+      "title": "共同浴場の中庭",
+      "image": "resources/vr180/VR_Doujyunkai_Sento3_180_LR.jpg",
+      "position": [
+        5.649,
+        1.5,
+        -24.16
+      ],
+      "yaw": 104.0,
+      "floor": "site",
       "links": []
     },
     "Yuen": {
